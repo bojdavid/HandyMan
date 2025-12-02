@@ -1,0 +1,141 @@
+@import "tailwindcss";
+:root {
+  --primary: #008C8C;
+  --secondary:#FF7373;
+  --border:#D9D9D9;
+  --text:#080808;
+  --subtext:#888888;
+
+/* H1, H2, H3 fs-font-size, lh-line-height */
+  --fs-h1: clamp(1.75rem, 0.8333rem + 4.8889vw, 4.5rem);
+  --lh-h1: 1.4;
+  --fw-h1: 400;
+
+  --fs-h2: clamp(1.5rem, 0.8182rem + 2.9091vw, 3rem);
+  --lh-h2: 1.4;
+  --fw-h2:400;
+
+  --fs-h3: clamp(1.25rem, 1rem + 1.3333vw, 2rem);
+  --lh-h3: 1.4;
+  --fw-h3: 400;
+
+  /* Body text */
+  --fs-b1: clamp(1.25rem, 1.0833rem + 0.8889vw, 1.75rem);
+  --lh-b1: 1.4;
+
+  --fs-b2: clamp(0.875rem, 0.5909rem + 1.2121vw, 1.5rem);
+  --lh-b2: 1.4;
+
+  --fs-b3: clamp(0.875rem, 0.75rem + 0.6667vw, 1.25rem);
+  --lh-b3: 1.4;
+
+  /* Subtitles */
+  --fs-sub: clamp(0.875rem, 0.8333rem + 0.2222vw, 1rem);
+    --lh-sub: 1.4;
+
+  --fs-sub2:14px;
+
+  /* Buttons */
+  --lh-btn: 1.4;
+  --fs-btn: clamp(0.875rem, 0.7917rem + 0.4444vw, 1.125rem);
+
+
+
+
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color: rgba(4, 4, 4, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Desktop breakpoint — exact Figma values */
+@media (min-width: 540px) {
+  :root {
+    /* H1 · 72/86.4 */
+    --lh-h1: 86.4px;
+    --fw-h1: 500;
+
+    /* H2 · 48/62.4 */
+    --lh-h2: 62.4px;
+    --fw-h2:500;
+
+    /* H3 · 32/44.8 */
+    --lh-h3: 44.8px;
+    --fw-h3: 500;
+
+  }
+}
+
+
+
+@theme {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-text-color: var(--text);
+  --color-subtext-color: var(--subtext);
+  --color-border-color: var(--border);
+  --text-h1: var(--fs-h1);
+  --text-h2: var(--fs-h2);
+  --text-h3: var(--fs-h3);
+  --text-b1: var(--fs-b1);
+  --text-b2: var(--fs-b2);
+  --text-b3: var(--fs-b3);
+  --text-btn: var(--fs-btn);
+  --text-sub: var(--fs-sub);
+  --text-sub2: var(--fs-sub2);
+
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.text-h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--fw-h1);
+}
+
+.text-h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-h2);
+}
+
+.text-h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-h3);
+}
+
+.text-b1 {
+  font-size: var(--fs-b1);
+  line-height: var(--lh-b1);
+}
+
+.text-b2 {
+  font-size: var(--fs-b2);
+  line-height: var(--lh-b2);
+}
+
+.text-b3 {
+  font-size: var(--fs-b3);
+  line-height: var(--lh-b3);
+}
+
+.text-sub{
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+}
+
+.text-btn {
+  font-size: var(--fs-btn);
+  line-height: var(--lh-btn);
+  font-weight: 500;
+}
