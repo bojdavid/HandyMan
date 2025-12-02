@@ -5,7 +5,7 @@ import { type FormEvent, useState } from "react";
 const AddArtisan = () => {
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  //const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstname:'', lastname:'', phone:'', alternativePhone:'', email:'',  profession:'', country:'', state:'', city:'', town:'',address:'', profile:'', portfolioImages:[], isMine:false
   })
@@ -64,14 +64,14 @@ const AddArtisan = () => {
   const handleSubmit = async (e: FormEvent) => {
       e.preventDefault();
       setLoading(true);
-      setError(null);
+      //setError(null);
   
       try {
         //await signUp(formData);
         //navigate("/");
         
       } catch (err) {
-        setError("Login failed. Check your credentials.");
+        //setError("Login failed. Check your credentials.");
         console.error(err);
       } finally {
         console.log(formData)

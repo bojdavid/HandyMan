@@ -38,7 +38,7 @@ export const useAuthStore = create<AuthState>()(
         };
 
         const userInfo = JSON.stringify(fakeUser)
-        Cookies.set("authUser", userInfo, 30)
+        Cookies.set("authUser", userInfo, 10)
 
         set({
           user: fakeUser,
