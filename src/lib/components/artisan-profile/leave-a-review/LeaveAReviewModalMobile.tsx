@@ -1,26 +1,26 @@
-import { useEffect, useState } from 'react';
-import LeaveAReviewForm from './LeaveAReviewForm';
-
+import { useEffect, useState } from "react";
+import LeaveAReviewForm from "./LeaveAReviewForm";
 
 const LeaveAReviewModalMobile = ({ onClose }: { onClose: () => void }) => {
-    const [isOpen, setIsOpen] = useState<Boolean>(false)
+  const [isOpen, setIsOpen] = useState<Boolean>(false);
   /* close on Escape */
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', esc);
-    return () => window.removeEventListener('keydown', esc);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
   }, [onClose]);
 
-   /* open on mount */
+  /* open on mount */
   useEffect(() => {
     setIsOpen(true);
   }, []);
 
   /* close with animation */
   const closeWithTransition = () => {
-    setIsOpen(false);                 
-    setTimeout(() =>{onClose()}, 300)
-
+    setIsOpen(false);
+    setTimeout(() => {
+      onClose();
+    }, 300);
   };
   return (
     <>
@@ -28,16 +28,18 @@ const LeaveAReviewModalMobile = ({ onClose }: { onClose: () => void }) => {
       <div
         className={`fixed inset-0 z-40 bg-black/60 `}
         onClick={closeWithTransition}
-
       />
 
       {/* Drawer – locked to left-0 */}
-      <aside className={`fixed left-0 bottom-0 z-50 w-full bg-white shadow-xl rounded-t-[24px] pt-[44px] ${isOpen?" translate-y-0":" translate-y-full"} transition-all duration-300 ease-in-out `}>
-
-          <LeaveAReviewForm onClose={closeWithTransition}/>
-        </aside>
+      <aside
+        className={`fixed left-0 bottom-0 z-50 w-full bg-white shadow-xl rounded-t-[24px] pt-[44px] ${
+          isOpen ? " translate-y-0" : " translate-y-full"
+        } transition-all duration-300 ease-in-out overflow-y-auto max-h-[80vh]  `}
+      >
+        <LeaveAReviewForm onClose={closeWithTransition} />
+      </aside>
     </>
   );
-}
+};
 
-export default LeaveAReviewModalMobile
+export default LeaveAReviewModalMobile;

@@ -30,7 +30,7 @@ const navigate = useNavigate();
     <>
       {/* Backdrop */}
       <div
-        className={`fixed inset-0 z-40 bg-black/60 `}
+        className={`fixed inset-0 z-40  ${isOpen?" bg-black/60 ":" bg-black/10"} transition duration-300 ease-in-out`}
         onClick={closeWithTransition}
 
       />

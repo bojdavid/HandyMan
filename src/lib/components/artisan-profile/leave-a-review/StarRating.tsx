@@ -1,26 +1,24 @@
-import { useState } from 'react';
-
-
+import { useState } from "react";
 
 interface RatingComponentProps {
   ratingText: string;
-  onRatingChange: ( rating: number) => void;
+  onRatingChange: (rating: number) => void;
 }
 
-export default function StarRating({ 
+export default function StarRating({
   ratingText = "Rate your experience with Jamil",
- onRatingChange
+  onRatingChange,
 }: RatingComponentProps) {
   const [rating, setRating] = useState<number>(0);
- const [hoverRating, setHoverRating] = useState<number>(0);
- const [hasRated, setHasRated] = useState<boolean>(false);
+  const [hoverRating, setHoverRating] = useState<number>(0);
+  const [hasRated, setHasRated] = useState<boolean>(false);
 
   const handleRating = (selectedRating: number): void => {
-      setHasRated(true);
-      onRatingChange(selectedRating);
+    setHasRated(true);
+    onRatingChange(selectedRating);
   };
 
-   const handleMouseEnter = (star: number): void => {
+  const handleMouseEnter = (star: number): void => {
     if (!hasRated) {
       setHoverRating(star);
     }
@@ -32,25 +30,25 @@ export default function StarRating({
     }
   };
 
-  
-  const displayRating = hasRated ? rating : (hoverRating || rating);
+  const displayRating = hasRated ? rating : hoverRating || rating;
 
   return (
     <div className="flex items-center justify-center ">
       <div className="w-full max-w-[700px]">
-          {/* Header */}
-            <h2 className="text-b2 mb-[14px] md:mb-[24px]">
-               {ratingText}
-            </h2>
-        
-         <div className="border-1  border-border-color rounded-[24px] p-[24px]">
+        {/* Header */}
+        <h2 className="text-b2 mb-[14px] md:mb-[24px]">{ratingText}</h2>
 
+        <div className="border-1  border-border-color rounded-[24px] p-[24px]">
           {/* Star Rating */}
           <div className="flex gap-[14px] sm:gap-6 justify-evenly">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
+                type="button"
                 key={star}
-                onClick={() => {setRating(star); handleRating(star); }}
+                onClick={() => {
+                  setRating(star);
+                  handleRating(star);
+                }}
                 onMouseEnter={() => handleMouseEnter(star)}
                 onMouseLeave={handleMouseLeave}
                 className="focus:outline-none focus:scale-110 transition-transform duration-200 cursor-pointer"
@@ -59,13 +57,9 @@ export default function StarRating({
                 <svg
                   className={`w-[30px] h-[30px] sm:w-[60px] sm:h-[60px] transition-all duration-200 ${
                     star <= displayRating
-                      ? 'text-yellow-400 scale-100'
-                      : 'text-gray-300 scale-90'
-                  } ${
-                    star <= hoverRating && !hasRated
-                      ? 'scale-110'
-                      : ''
-                  }`}
+                      ? "text-yellow-400 scale-100"
+                      : "text-gray-300 scale-90"
+                  } ${star <= hoverRating && !hasRated ? "scale-110" : ""}`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -74,11 +68,7 @@ export default function StarRating({
               </button>
             ))}
           </div>
-
-         
         </div>
-
-        
       </div>
 
       <style>{`
