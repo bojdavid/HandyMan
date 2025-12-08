@@ -122,3 +122,8 @@ export const getArtisanProfile = async () =>{
     await new Promise(res => setTimeout(res, 1000));
     return "artisan profile"
 }
+
+export const searchArtisans = async () =>{
+  await new Promise(res => setTimeout(res, 1000));
+  return sampleArtisans.slice(0, 5);     
+}
