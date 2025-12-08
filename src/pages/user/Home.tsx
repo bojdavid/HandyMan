@@ -5,6 +5,8 @@ import TopRatedArtisans from "../../lib/components/home/TopRatedArtisans";
 import KnowAnyArtisan from "../../lib/components/common/KnowAnyArtisan";
 import Footer from "../../lib/components/Footer";
 
+import OTP from "../../lib/components/auth/OTP";
+
 const Home = () => {
   return (
     <>
@@ -16,6 +18,7 @@ const Home = () => {
         <KnowAnyArtisan />
       </section>
       <Footer />
+      <OTP />
     </>
   );
 };

@@ -15,8 +15,10 @@ import {
 import ModalDesktop from "../../lib/components/common/modals/ModalDesktop";
 import ModalMobile from "../../lib/components/common/modals/ModalMobile";
 import AlmostDone from "../../lib/components/add-artisan/AlmostDone";
+import { useAuthStore } from "../../lib/hooks/useAuth";
 
 const AddArtisan = () => {
+  const isAuth = useAuthStore((state) => state.isAuth);
   const [loading, setLoading] = useState(false);
   //const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -167,7 +169,9 @@ const AddArtisan = () => {
       console.log(formData);
       setTimeout(() => {
         setLoading(false);
-        setOpenAlmostDoneModal(true);
+        if (!isAuth) {
+          setOpenAlmostDoneModal(true);
+        }
       }, 1000);
     }
   };
