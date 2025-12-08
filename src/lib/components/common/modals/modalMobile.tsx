@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 
-const ModalMobile = ({ onClose }: { onClose: () => void }) => {
+const ModalMobile = ({
+  Content,
+  onClose,
+}: {
+  Content: React.ComponentType<any>;
+  onClose: () => void;
+}) => {
   const [isOpen, setIsOpen] = useState<Boolean>(false);
   /* close on Escape */
   useEffect(() => {
@@ -35,9 +41,7 @@ const ModalMobile = ({ onClose }: { onClose: () => void }) => {
           isOpen ? " translate-y-0" : " translate-y-full"
         } transition-all duration-300 ease-in-out overflow-y-auto max-h-[80vh]  `}
       >
-        {/**
-          Content Goes here
-         */}
+        <Content onClose={closeWithTransition} />
       </aside>
     </>
   );

@@ -8,17 +8,16 @@ import Footer from "../../lib/components/Footer";
 const Home = () => {
   return (
     <>
-    
-    <section className=" mx-[18px] md:mx-[70px]">
-      <Nav/>
-      <Hero />
-      <ArtisansNearYou />
-      <TopRatedArtisans />
-      <KnowAnyArtisan />
-    </section>
-        <Footer />
+      <section className=" mx-[18px] md:mx-[70px]">
+        <Nav />
+        <Hero />
+        <ArtisansNearYou />
+        <TopRatedArtisans />
+        <KnowAnyArtisan />
+      </section>
+      <Footer />
     </>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;

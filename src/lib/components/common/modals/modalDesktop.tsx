@@ -1,46 +1,44 @@
-import { useRef, useEffect } from "react";
-import { CircleUserRound } from "lucide-react";
+import { useState, useEffect } from "react";
 
-const modalDesktop = () => {
-  const detailsRef = useRef<HTMLDetailsElement>(null!);
-  const onClose = () => {
-    detailsRef.current!.open = false;
-  };
-
+const ModalDesktop = ({
+  Content,
+  onClose,
+}: {
+  Content: React.ComponentType<any>;
+  onClose: () => void;
+}) => {
+  const [isOpen, setIsOpen] = useState<any>(false);
   useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (!detailsRef.current) return;
-      // if click is outside the details element, close it
-      if (!detailsRef.current.contains(e.target as Node)) {
-        detailsRef.current.open = false;
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    setIsOpen(true);
   }, []);
 
-  return (
-    <details ref={detailsRef} className="relative">
-      <summary className="cursor-pointer list-none">
-        <div className="border border-primary rounded-full w-[50px] h-[50px] flex items-center justify-center text-primary">
-          <CircleUserRound size={45} />
-        </div>
-      </summary>
+  const closeWithTransition = () => {
+    setIsOpen(false);
+    setTimeout(() => {
+      onClose();
+    }, 300);
+  };
 
-      {/* panel */}
+  return (
+    <dialog
+      className={`absolute z-10 inset-0 fixed min-h-[500px] h-screen w-full  flex justify-center items-center bg-transparent overflow-scroll`}
+      open={isOpen}
+    >
       <div
-        className="absolute right-0 mt-2 origin-top-right
-                       ring-1 ring-black/5
-                      z-50 animate-in fade-in duration-200
-                      w-[300px] rounded-[14px] shadow-md"
+        className={`fixed inset-0 z-40  ${
+          isOpen ? " bg-black/60 " : " bg-black/10"
+        } transition duration-300 ease-in-out`}
+        onClick={closeWithTransition}
+      />
+      <div
+        className={`bg-white rounded-[50px] p-[50px] w-auto  ${
+          isOpen ? "scale-full opacity-100" : "scale-0 opacity-0"
+        } transition-all duration-300 ease-in-out  z-50 overflow-scroll overflow-y-auto max-h-[95vh] `}
       >
-        <button onClick={onClose}>CLose</button>
-        {/*
-            Content goes here
-        */}
+        <Content onClose={closeWithTransition} />
       </div>
-    </details>
+    </dialog>
   );
 };
 
-export default modalDesktop;
+export default ModalDesktop;

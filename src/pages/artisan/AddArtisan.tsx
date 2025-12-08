@@ -12,6 +12,9 @@ import {
   getState,
   getTown,
 } from "../../lib/api/data";
+import ModalDesktop from "../../lib/components/common/modals/ModalDesktop";
+import ModalMobile from "../../lib/components/common/modals/ModalMobile";
+import AlmostDone from "../../lib/components/add-artisan/AlmostDone";
 
 const AddArtisan = () => {
   const [loading, setLoading] = useState(false);
@@ -145,6 +148,9 @@ const AddArtisan = () => {
   //images Field
   const [file, setFile] = useState<File | null>(null);
 
+  //Submisson Process
+  const [openAlmostDoneModal, setOpenAlmostDoneModal] =
+    useState<Boolean>(false);
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -161,6 +167,7 @@ const AddArtisan = () => {
       console.log(formData);
       setTimeout(() => {
         setLoading(false);
+        setOpenAlmostDoneModal(true);
       }, 1000);
     }
   };
@@ -214,6 +221,23 @@ const AddArtisan = () => {
             : "Create An Artisan Profile"}
         </button>
       </form>
+
+      {openAlmostDoneModal && (
+        <>
+          <div className=" max-md:hidden">
+            <ModalDesktop
+              Content={AlmostDone}
+              onClose={() => setOpenAlmostDoneModal(false)}
+            />
+          </div>
+          <div className="md:hidden">
+            <ModalMobile
+              Content={AlmostDone}
+              onClose={() => setOpenAlmostDoneModal}
+            />
+          </div>
+        </>
+      )}
     </section>
   );
 };
