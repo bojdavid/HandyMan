@@ -11,6 +11,7 @@ import ArtisanProfile from "./pages/artisan/ArtisanProfile";
 import MyArtisanProfiles from "./pages/artisan/MyArtisanProfiles";
 import Layout1 from "./lib/components/layout/Layout1";
 import NotFound from "./pages/NotFound";
+import OTPPage from "./pages/auth/OTPPage";
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<Signup />} />
+          <Route path="/otp" element={<OTPPage />} />
           <Route element={<Layout1 />}>
             <Route path="/add-artisan" element={<AddArtisan />} />
           </Route>

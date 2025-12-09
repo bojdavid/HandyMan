@@ -1,13 +1,12 @@
 import React, { useState, useRef, useMemo } from "react";
-import type { FC, ChangeEvent, KeyboardEvent } from "react";
+import type { ChangeEvent, KeyboardEvent } from "react";
 import { Loader2, CheckCircle, XCircle } from "lucide-react";
-import SubmitButton from "../common/SubmitButton";
+import { useAuthStore } from "../../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 // --- Constants ---
 const OTP_LENGTH = 6;
-const EMAIL_MOCK = "rufussy@gmail.com";
-// Changed mock success code to "000000"
-const MOCK_SUCCESS_OTP = "000000";
+const EMAIL_MOCK = sessionStorage.getItem("otpEmail") || "rufussy@gmail.com";
 
 // --- Utility Hooks ---
 
@@ -38,11 +37,13 @@ const useOtpInputFocus = () => {
 
 // --- OTP Input Component ---
 
-const OTP: FC = () => {
+const OTP = ({ navigateToOnSuccess }: { navigateToOnSuccess: string }) => {
+  const navigate = useNavigate();
   // State for the 6 digits (array of 6 empty strings initially)
   const [otp, setOtp] = useState<string[]>(new Array(OTP_LENGTH).fill(""));
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "failure">("idle");
+  const checkOTP = useAuthStore((state) => state.otpCheck);
 
   const { getRef, focusInput } = useOtpInputFocus();
 
@@ -126,29 +127,26 @@ const OTP: FC = () => {
 
   // --- API Simulation ---
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isComplete || loading) return;
 
     setLoading(true);
     setStatus("idle");
 
-    // Simulate API call to check OTP
-    setTimeout(() => {
-      setLoading(false);
+    const res = await checkOTP(EMAIL_MOCK);
+    console.log("This is otp res data -- ", res);
 
-      // Mock validation: success if OTP is MOCK_SUCCESS_OTP, failure otherwise
-      if (fullOtp === MOCK_SUCCESS_OTP) {
+    if (res) {
+      if (res.status) {
         setStatus("success");
-        console.log("OTP verified successfully!");
+        setTimeout(() => navigate(navigateToOnSuccess), 200);
       } else {
         setStatus("failure");
-        // LOGGING THE FAILED OTP for debugging purposes
-        console.error(
-          `Invalid OTP. Entered: ${fullOtp}. Expected: ${MOCK_SUCCESS_OTP}. Please try again.`
-        );
       }
-    }, 1500);
+      sessionStorage.setItem("otpEmail", "");
+      setLoading(false);
+    }
   };
 
   const handleResend = () => {
@@ -163,24 +161,24 @@ const OTP: FC = () => {
   // --- Rendering Helpers ---
 
   const getBorderColor = useMemo(() => {
-    if (status === "success") return "border-green-500 ring-green-200";
-    if (status === "failure") return "border-red-500 ring-red-200";
-    return "border-gray-200 focus:border-teal-500 focus:ring-teal-200"; // Changed focus color to match button
+    if (status === "success") return "border-primary ring-primary";
+    if (status === "failure") return "border-red-700 ring-red-700";
+    return "border-border-color focus:border-teal-500 focus:ring-teal-200"; // Changed focus color to match button
   }, [status]);
 
   const getButtonColor = useMemo(() => {
     if (status === "success") return "bg-green-600 hover:bg-green-700";
-    if (status === "failure") return "bg-red-600 hover:bg-red-700";
-    return "bg-teal-600 hover:bg-teal-700";
+    if (status === "failure") return "bg-red-700 hover:bg-red-700";
+    return "bg-primary hover:bg-teal-700";
   }, [status]);
 
   return (
-    <div className="max-w-md mx-auto p-8 bg-white rounded-2xl shadow-xl">
-      <h2 className="text-3xl font-bold text-gray-900 mb-4">Confirm OTP</h2>
+    <div className="max-w-md mx-auto p-8 bg-white rounded-2xl">
+      <h2 className="text-h2 mb-[14px]">Confirm OTP</h2>
 
-      <p className="text-gray-500 mb-8">
+      <p className="text-sub2 text-subtext-color mb-[50px]">
         Enter the OTP we sent to{" "}
-        <span className="font-semibold text-teal-600">{EMAIL_MOCK}</span>
+        <span className=" text-[#080808] ">{EMAIL_MOCK}</span>
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-8">
@@ -201,9 +199,9 @@ const OTP: FC = () => {
               onKeyDown={(e) => handleKeyDown(e, index)}
               autoFocus={index === 0}
               disabled={loading}
-              className={`w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-semibold rounded-xl 
-                          border-2 transition-all duration-200 shadow-inner
-                          focus:outline-none focus:ring-4 ${getBorderColor}
+              className={`w-[40px] h-[40px] md:w-[80px] md:h-[80px] text-center text-2xl rounded-[8px] md:rounded-[24px]
+                          border-1 transition-all duration-200 
+                          focus:outline-none focus:ring-1 ${getBorderColor}
                           ${loading ? "opacity-70 cursor-not-allowed" : ""}`}
             />
           ))}
@@ -238,7 +236,7 @@ const OTP: FC = () => {
         <button
           type="submit"
           disabled={!isComplete || loading}
-          className={`w-full text-white font-semibold py-4 rounded-xl shadow-lg transition-all duration-300 
+          className={`w-full text-white font-semibold py-[14px] md:py-[19px] rounded-[100px]  shadow-lg transition-all duration-300 
                       flex items-center justify-center space-x-2 
                       ${getButtonColor} 
                       ${
@@ -254,12 +252,12 @@ const OTP: FC = () => {
       </form>
 
       {/* Resend Link */}
-      <div className="text-center mt-6 text-sm text-gray-500">
+      <div className="text-center mt-[24px] text-sub text-subtext-color">
         Didn't get a code?{" "}
         <button
           onClick={handleResend}
           disabled={loading}
-          className="text-teal-600 font-medium hover:text-teal-800 transition duration-150 disabled:opacity-50"
+          className="text-primary font-medium hover:text-teal-800 transition duration-150 disabled:opacity-50"
         >
           Resend
         </button>
