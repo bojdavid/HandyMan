@@ -113,6 +113,11 @@ export const getSimilarResults_artisan = async () => {
   return sampleArtisans.slice(0, 5);             
 };
 
+export const getSimilarResultsSearch_artisan = async () => {
+  await new Promise(res => setTimeout(res, 1000));
+  return sampleArtisans.slice(0, 8);             
+};
+
 export const getArtisanReviews = async () =>{
           await new Promise(res => setTimeout(res, 1000));
   return "artisan reviews";  
