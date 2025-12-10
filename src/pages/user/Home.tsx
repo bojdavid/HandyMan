@@ -36,6 +36,7 @@ const Home = () => {
             loading={searchLoading}
             searchResults={searchResults}
             similarResults={similarResults}
+            error={error}
           />
         )}
         {!isSearch && (

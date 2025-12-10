@@ -5,6 +5,7 @@ import SubmitButton from "../common/SubmitButton";
 import { X, Info } from "lucide-react";
 
 const AlmostDone = ({ onClose }: { onClose: () => void }) => {
+  const [showInfo, setShowInfo] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
   const [formData, setFormData] = useState({
     firstname: "",
@@ -63,20 +64,40 @@ const AlmostDone = ({ onClose }: { onClose: () => void }) => {
 
   return (
     <div className="px-[24px] mb-5">
-      <header className="flex justify-between mb-[30px] md:mb-[50px]">
-        <div className="flex gap-[14px]">
-          <h3 className="text-h3">Almost Done</h3>
-          <button className="text-primary">
-            <Info />
+      <div className="relative">
+        <header className="flex justify-between mb-[30px] md:mb-[50px]">
+          <div className="flex gap-[14px]">
+            <h3 className="text-h3">Almost Done</h3>
+            <button
+              className="text-primary"
+              onClick={() => setShowInfo(!showInfo)}
+            >
+              <Info />
+            </button>
+          </div>
+          <button
+            onClick={onClose}
+            className="w-[30px] h-[30px] rounded-full border border-border-color flex justify-center items-center"
+          >
+            <X />
           </button>
-        </div>
-        <button
-          onClick={onClose}
-          className="w-[30px] h-[30px] rounded-full border border-border-color flex justify-center items-center"
-        >
-          <X />
-        </button>
-      </header>
+        </header>
+        {showInfo && (
+          <div className=" absolute max-w-[591px] w-full p-[14px] text-12px md:text-[18px] text-primary bg-[#E6F4F4] z-40 border border-primary/50 rounded-[24px] top-10">
+            <button
+              onClick={() => setShowInfo(false)}
+              className="float-right text-red-500"
+            >
+              <X />
+            </button>
+            <p className=" ">
+              We ask for your name and email so we know who added this artisan.
+              This helps keep the directory accurate and trustworthy. Your
+              details won't be shared with the artisan
+            </p>
+          </div>
+        )}
+      </div>
       <form
         action=""
         onSubmit={handleSubmit}

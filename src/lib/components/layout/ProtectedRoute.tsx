@@ -1,12 +1,11 @@
 import { Navigate, useLocation, Outlet } from "react-router-dom";
-import { useAuthStore } from "../hooks/useAuth";
-import { Cookies } from "../utils/cookies";
+import { useAuthStore } from "../../hooks/useAuth";
+import { Cookies } from "../../utils/cookies";
 import { useState } from "react";
-
 
 export default function ProtectedRoute() {
   const isAuth = useAuthStore((state) => state.isAuth);
-  const logout = useAuthStore((state) => state.logout)
+  const logout = useAuthStore((state) => state.logout);
   const location = useLocation();
 
   const authCookie = Cookies.get("authUser");
@@ -22,25 +21,23 @@ export default function ProtectedRoute() {
       const expired = Date.now() - loginAt > THIRTY_MINUTES;
 
       if (!expired) {
-        setIsCookieValid(true)
-        console.log("Cookie is very valid")
+        setIsCookieValid(true);
+        console.log("Cookie is very valid");
+      } else {
+        console.log("Session has expired");
+        alert("Session has expired");
+        logout();
       }
-      else{
-          console.log("Session has expired")
-          alert("Session has expired")
-          logout()}
     } catch (err) {
       console.warn("Invalid auth cookie:", err);
     }
   }
 
   // FINAL CHECK
-  
-    if (!isAuth && !isCookieValid) {
-      return <Navigate to="/login" state={{ from: location }} replace />;
-    }
-     
 
+  if (!isAuth && !isCookieValid) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
 
   return <Outlet />;
 }

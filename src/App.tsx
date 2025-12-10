@@ -4,7 +4,7 @@ import Profile from "./pages/artisan/Profile";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 import MyAccount from "./pages/user/MyAccount";
-import ProtectedRoute from "./lib/components/ProtectedRoute";
+import ProtectedRoute from "./lib/components/layout/ProtectedRoute";
 import Home from "./pages/user/Home";
 import AddArtisan from "./pages/artisan/AddArtisan";
 import ArtisanProfile from "./pages/artisan/ArtisanProfile";

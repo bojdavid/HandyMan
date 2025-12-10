@@ -6,17 +6,20 @@ interface SearchResultProps {
   loading: boolean;
   searchResults: any[];
   similarResults: any[];
+  error: string | null;
 }
 
 const SearchResults = ({
   loading,
   searchResults,
   similarResults,
+  error,
 }: SearchResultProps) => {
   return (
     <div>
       <section className=" mt-[50px] md:mt-[80px]">
         <h2 className="text-h2">Search Results</h2>
+        {error && <h3 className="text-red text-h3">{error}</h3>}
         {loading ? (
           <LoaderR />
         ) : (
