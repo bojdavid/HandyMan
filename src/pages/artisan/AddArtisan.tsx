@@ -12,8 +12,8 @@ import {
   getState,
   getTown,
 } from "../../lib/api/data";
-import ModalDesktop from "../../lib/components/common/modals/ModalDesktop";
-import ModalMobile from "../../lib/components/common/modals/ModalMobile";
+import ModalDesktop from "../../lib/components/common/modals/ModalDesktop.tsx";
+import ModalMobile from "../../lib/components/common/modals/ModalMobile.tsx";
 import AlmostDone from "../../lib/components/add-artisan/AlmostDone";
 import { useAuthStore } from "../../lib/hooks/useAuth";
 
